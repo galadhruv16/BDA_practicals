@@ -1,0 +1,125 @@
+[cloudera@quickstart ~]$ hive
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j.properties
+WARNING: Hive CLI is deprecated and migration to Beeline is recommended.
+hive> show databases;
+OK
+default
+Time taken: 0.822 seconds, Fetched: 1 row(s)
+hive> create database ja;
+OK
+Time taken: 0.679 seconds
+hive> show databases;
+OK
+default
+ja
+Time taken: 0.033 seconds, Fetched: 2 row(s)
+hive> use ja;
+OK
+Time taken: 0.071 seconds
+hive> create table fb(id int, age int, year int,month int,gender string,tenure int, friends int, friends_init int, likes int, likes[cloudera@quickstart ~]$ 
+[cloudera@quickstart ~]$ hive
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j.properties
+WARNING: Hive CLI is deprecated and migration to Beeline is recommended.
+hive> use ja;
+OK
+Time taken: 0.423 seconds
+hive> [cloudera@quickstart ~]$ 
+[cloudera@quickstart ~]$ hive
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j.properties
+WARNING: Hive CLI is deprecated and migration to Beeline is recommended.
+hive> create table fb(id int, age int, year int,month int,gender string,tenure int, friends int, friends_init int, likes int, likes_recd int, mlikes int, mlikes_recd int, wlikes int, wlikes_recd int) row format delimited fields terminated by ',' stored as textfile location '/user/facebookdata';
+OK
+Time taken: 1.198 seconds
+hive> select * from fb limit 2;
+OK
+NULL	NULL	NULL	NULL	dob_month	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL
+2094382	14	19	1999	11	NULL	266	0	0	0	00	0	0
+Time taken: 0.728 seconds, Fetched: 2 row(s)
+hive> select * from fb limit 5;
+OK
+NULL	NULL	NULL	NULL	dob_month	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL
+2094382	14	19	1999	11	NULL	266	0	0	0	00	0	0
+1192601	14	2	1999	11	NULL	6	0	0	0	00	0	0
+2083884	14	16	1999	11	NULL	13	0	0	0	00	0	0
+1203168	14	25	1999	12	NULL	93	0	0	0	00	0	0
+Time taken: 0.073 seconds, Fetched: 5 row(s)
+hive> select count(*) from fb;
+Query ID = cloudera_20220426223737_d0c6e5a0-8313-4d40-b019-573504823cf8
+Total jobs = 1
+Launching Job 1 out of 1
+Number of reduce tasks determined at compile time: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+Starting Job = job_1650872951000_0008, Tracking URL = http://quickstart.cloudera:8088/proxy/application_1650872951000_0008/
+Kill Command = /usr/lib/hadoop/bin/hadoop job  -kill job_1650872951000_0008
+Hadoop job information for Stage-1: number of mappers: 1; number of reducers: 1
+2022-04-26 22:37:43,015 Stage-1 map = 0%,  reduce = 0%
+2022-04-26 22:37:52,931 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 1.76 sec
+2022-04-26 22:38:05,914 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 3.58 sec
+MapReduce Total cumulative CPU time: 3 seconds 580 msec
+Ended Job = job_1650872951000_0008
+MapReduce Jobs Launched: 
+Stage-Stage-1: Map: 1  Reduce: 1   Cumulative CPU: 3.58 sec   HDFS Read: 5225557 HDFS Write: 6 SUCCESS
+Total MapReduce CPU Time Spent: 3 seconds 580 msec
+OK
+99004
+Time taken: 36.208 seconds, Fetched: 1 row(s)
+hive> select count(*) from fb where age>25;
+Query ID = cloudera_20220426223939_b96caed2-6b98-4f33-986a-0572288aac21
+Total jobs = 1
+Launching Job 1 out of 1
+Number of reduce tasks determined at compile time: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+Starting Job = job_1650872951000_0009, Tracking URL = http://quickstart.cloudera:8088/proxy/application_1650872951000_0009/
+Kill Command = /usr/lib/hadoop/bin/hadoop job  -kill job_1650872951000_0009
+Hadoop job information for Stage-1: number of mappers: 1; number of reducers: 1
+2022-04-26 22:39:41,381 Stage-1 map = 0%,  reduce = 0%
+2022-04-26 22:39:50,393 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 2.34 sec
+2022-04-26 22:40:02,209 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 4.05 sec
+MapReduce Total cumulative CPU time: 4 seconds 50 msec
+Ended Job = job_1650872951000_0009
+MapReduce Jobs Launched: 
+Stage-Stage-1: Map: 1  Reduce: 1   Cumulative CPU: 4.05 sec   HDFS Read: 5226435 HDFS Write: 6 SUCCESS
+Total MapReduce CPU Time Spent: 4 seconds 50 msec
+OK
+56676
+Time taken: 32.969 seconds, Fetched: 1 row(s)
+hive> select avg(likes_recd) from fb where age>=35;
+Query ID = cloudera_20220426224444_51162f0c-ff16-412e-8deb-35cfadbfa3f1
+Total jobs = 1
+Launching Job 1 out of 1
+Number of reduce tasks determined at compile time: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+Starting Job = job_1650872951000_0010, Tracking URL = http://quickstart.cloudera:8088/proxy/application_1650872951000_0010/
+Kill Command = /usr/lib/hadoop/bin/hadoop job  -kill job_1650872951000_0010
+Hadoop job information for Stage-1: number of mappers: 1; number of reducers: 1
+2022-04-26 22:44:24,780 Stage-1 map = 0%,  reduce = 0%
+2022-04-26 22:44:34,503 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 2.39 sec
+2022-04-26 22:44:45,208 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 4.03 sec
+MapReduce Total cumulative CPU time: 4 seconds 30 msec
+Ended Job = job_1650872951000_0010
+MapReduce Jobs Launched: 
+Stage-Stage-1: Map: 1  Reduce: 1   Cumulative CPU: 4.03 sec   HDFS Read: 5227004 HDFS Write: 18 SUCCESS
+Total MapReduce CPU Time Spent: 4 seconds 30 msec
+OK
+151.0619963276548
+Time taken: 32.122 seconds, Fetched: 1 row(s)
+hive> 
+
